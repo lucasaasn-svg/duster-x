@@ -558,7 +558,7 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
                 painelAdmin.style.display = "block";
                 const ehCriador = perfilAutenticado === "criador";
                 painelAdmin.querySelector("h2").textContent = ehCriador ? "🛠️ Painel do Criador" : "🛡️ Painel STAFF";
-                painelAdmin.querySelector(".painel-item .status").textContent = ehCriador ? "Lucas Benjamin" : "Staff";
+                painelAdmin.querySelector(".painel-item .status").textContent = ehCriador ? "Lucas Benjamin" : "joao";
                 painelAdmin.querySelectorAll(".painel-item")[1].innerHTML = "<strong>Modo:</strong> " + (ehCriador ? "Criador / Administrador" : "Staff / Moderador");
                 resultadoLogin.innerHTML = '<p class="sucesso">Autenticação realizada.</p>';
                 mostrarResposta(ehCriador ? "🔐 Modo Criador ativado.\n\nOlá, Lucas Benjamin!" : "🛡️ Acesso STAFF ativado.");
