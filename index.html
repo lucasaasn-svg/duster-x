@@ -115,13 +115,13 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
     </div>
 
     <button id="abrirLogin" class="criador-btn">
-        🔐 Acesso do Criador
+        🔐 Acesso do Criador / Staff
     </button>
 
     <div id="loginCriador">
-        <h2>🔐 Acesso do Criador</h2>
+        <h2>🔐 Acesso administrativo</h2>
 
-        <p>Digite o código secreto do criador.</p>
+        <p>Entre com seu código de Criador ou Staff.</p>
 
         <input
             id="codigoCriador"
@@ -209,6 +209,7 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
     const fecharPainel = document.getElementById("fecharPainel");
 
     let codigoAutenticado = null;
+    let perfilAutenticado = null;
     let imagemBase64 = null;
     let imagemMimeType = "image/jpeg";
 
@@ -244,9 +245,8 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
             corpo.mimeType = imagemMimeType;
         }
 
-        if (codigoAutenticado) {
-            corpo.codigoCriador = codigoAutenticado;
-        }
+        if (perfilAutenticado === "criador") corpo.codigoCriador = codigoAutenticado;
+        if (perfilAutenticado === "staff") corpo.codigoStaff = codigoAutenticado;
 
         return corpo;
     }
@@ -423,7 +423,8 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
             const corpo = {
                 acao,
                 pergunta,
-                codigoCriador: codigoAutenticado || ""
+                codigoCriador: perfilAutenticado === "criador" ? codigoAutenticado : "",
+                codigoStaff: perfilAutenticado === "staff" ? codigoAutenticado : ""
             };
 
             if (imagemBase64) {
@@ -537,8 +538,8 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    acao: "autenticar_criador",
-                    codigoCriador: codigo
+                    acao: "autenticar",
+                    codigo
                 })
             });
 
@@ -550,20 +551,20 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
                 );
             }
 
-            if (data.modoCriador === true) {
+            if (data.autenticado === true && ["criador", "staff"].includes(data.perfil)) {
                 codigoAutenticado = codigo;
-
+                perfilAutenticado = data.perfil;
                 loginCriador.style.display = "none";
                 painelAdmin.style.display = "block";
-
-                resultadoLogin.innerHTML =
-                    '<p class="sucesso">Autenticação realizada.</p>';
-
-                mostrarResposta(
-                    "🔐 Modo Criador ativado.\n\nOlá, Lucas Benjamin!"
-                );
+                const ehCriador = perfilAutenticado === "criador";
+                painelAdmin.querySelector("h2").textContent = ehCriador ? "🛠️ Painel do Criador" : "🛡️ Painel STAFF";
+                painelAdmin.querySelector(".painel-item .status").textContent = ehCriador ? "Lucas Benjamin" : "Staff";
+                painelAdmin.querySelectorAll(".painel-item")[1].innerHTML = "<strong>Modo:</strong> " + (ehCriador ? "Criador / Administrador" : "Staff / Moderador");
+                resultadoLogin.innerHTML = '<p class="sucesso">Autenticação realizada.</p>';
+                mostrarResposta(ehCriador ? "🔐 Modo Criador ativado.\n\nOlá, Lucas Benjamin!" : "🛡️ Acesso STAFF ativado.");
             } else {
                 codigoAutenticado = null;
+                perfilAutenticado = null;
 
                 resultadoLogin.innerHTML =
                     '<p class="erro">Código incorreto.</p>';
@@ -571,6 +572,7 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
         } catch (erro) {
             console.error(erro);
             codigoAutenticado = null;
+            perfilAutenticado = null;
 
             resultadoLogin.innerHTML =
                 '<p class="erro">' +
@@ -584,6 +586,7 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
 
     fecharPainel.addEventListener("click", function() {
         codigoAutenticado = null;
+        perfilAutenticado = null;
         painelAdmin.style.display = "none";
         mostrarResposta("🔓 Modo Criador encerrado.");
         codigoCriador.value = "";
