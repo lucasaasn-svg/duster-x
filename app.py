@@ -71,7 +71,7 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
 
 <div class="container">
 
-    <div class="chat-label">🤖 Duster-X</div>
+    <div class="chat-label">:) Duster-X</div>
     <div id="resposta">
         Olá! Eu sou o Duster-X. Faça uma pergunta ou envie uma foto para começar.
     </div>
