@@ -162,7 +162,7 @@ button:hover{background:#4a4a4a}button:disabled{opacity:.45;cursor:not-allowed}
 
         <div class="painel-item">
             <strong>IA:</strong>
-            Gemini
+            Gemini duster-x
         </div>
 
         <button id="fecharPainel">🚪 Sair do modo criador</button>
